@@ -31,9 +31,9 @@ const tone=(f,d)=>{
     o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}
 };
 const hush=()=>{try{window.speechSynthesis?.cancel()}catch{}};
-// Voci italiane del dispositivo, prima quelle più naturali
-const good=v=>/natural|premium|enhanced|neural|siri|online/i.test(v.name)?2:/google/i.test(v.name)?1:0;
-const voices=()=>{try{return speechSynthesis.getVoices().filter(v=>/^it/i.test(v.lang)).sort((a,b)=>good(b)-good(a))}catch{return[]}};
+// Voci italiane del dispositivo, prima quelle più naturali; "Google italiano" è esclusa per scelta
+const good=v=>/natural|premium|enhanced|neural|siri|online/i.test(v.name)?1:0;
+const voices=()=>{try{return speechSynthesis.getVoices().filter(v=>/^it/i.test(v.lang)&&!/google italiano/i.test(v.name)).sort((a,b)=>good(b)-good(a))}catch{return[]}};
 const speak=(t,force)=>{
   if(!(cfg.voice||force)||!window.speechSynthesis)return;
   try{hush();const u=new SpeechSynthesisUtterance(t);u.lang='it-IT';u.rate=cfg.rate;u.pitch=cfg.pitch2;

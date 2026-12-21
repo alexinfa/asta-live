@@ -73,7 +73,7 @@ Salvate in `localStorage` con la chiave `banditore`.
 - Dopo "Assegnato!" i tocchi sono ignorati per 1,2 secondi, così un rilancio in ritardo non riapre l'asta.
 - Aprire le impostazioni ferma il conteggio.
 - Da PC, Spazio e Invio valgono come un tocco.
-- Le voci vengono da `speechSynthesis`: cambiano da un dispositivo all'altro e possono caricarsi in ritardo (`voiceschanged`).
+- Le voci vengono da `speechSynthesis`: cambiano da un dispositivo all'altro e possono caricarsi in ritardo (`voiceschanged`). "Google italiano" è esclusa per scelta.
 - Le animazioni si disattivano con `prefers-reduced-motion`.
 - Lo schermo resta acceso con la Wake Lock API, che richiede HTTPS o localhost.
 
